@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Bot Blunder Guard",
+  "version": "1.0.0",
+  "description": "Chặn nước blunder khi luyện tập với máy trên Chess.com.",
+  "minimum_chrome_version": "116",
+  "permissions": ["offscreen", "storage"],
+  "host_permissions": ["https://www.chess.com/*", "https://chess.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [{
+    "matches": ["https://www.chess.com/*", "https://chess.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_start"
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
